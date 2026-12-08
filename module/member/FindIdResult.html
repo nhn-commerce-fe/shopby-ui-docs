@@ -3,11 +3,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Aurora Modules</title>
         <link rel="shortcut icon" href="https://github.com/nhn-commerce-fe/shopby-ui-docs/assets/131448949/32dd51ad-740a-42e0-9f97-ec9a7cf8f529" type="image/x-icon">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.css" integrity="sha384-zaeBlB/vwYsDRSlFajnDd7OydJ0cWk+c2OWybl3eSUf6hW2EbhlCsQPqKr3gkznT" crossorigin="anonymous" referrerpolicy="no-referrer">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/hint/show-hint.min.css" integrity="sha512-W/cvA9Wiaq79wGy/VOkgMpOILyqxqIMU+rkneDUW2uqiUT53I6DKmrF4lmCbRG+/YrW0J69ecvanKCCyb+sIWA==" crossorigin="anonymous" referrerpolicy="no-referrer">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/theme/mdn-like.min.css" integrity="sha512-d1mnXGBFE/kEcVYDWOvqqRQov8YZhS5Eg5i6kX8smrEcMFcFIYpXW000lKxquKR4KdheA0+IE6xSmsmumGYNiA==" crossorigin="anonymous" referrerpolicy="no-referrer">
         <!-- code mirror -->
-        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.js" integrity="sha384-qZ+/zOPjgbHVMlY2DA2GDY4+7dyeicA50n5OWF0EZJV242QqjDMLm3jNS6WYvNQF" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/mode/simple.min.js" integrity="sha512-CGM6DWPHs250F/m90YZ9NEiEUhd9a4+u8wAzeKC6uHzZbYyt9/e2dLC5BGGB6Y0HtEdZQdSDYjDsoTyNGdMrMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/mode/multiplex.min.js" integrity="sha512-SnKl5kuiZJ6HI+aRXBjW1qv8USObXnN8BoPLHLQ7igatyz0QhbFgNYba9g8+zPsaYXzOm1XIrsj/b1uazysMtA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/addon/edit/matchbrackets.min.js" integrity="sha512-GSYCbN/le5gNmfAWVEjg1tKnOH7ilK6xCLgA7c48IReoIR2g2vldxTM6kZlN6o3VtWIe6fHu/qhwxIt11J8EBA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -669,7 +669,7 @@ summary .link {
                 </header>
                 <div class="preview">
                     <div class="content-container">
-                        <div class="content"><iframe width="100%" src="javascript:void(0);" srcdoc="<!DOCTYPE html><html lang=&quot;ko&quot;><head><link rel=&quot;stylesheet&quot; href=&quot;https://shopby-skin.cdn-nhncommerce.com/assets/styles/shopby-skin-guide-pc.css&quot;>
+                        <div class="content"><iframe width="100%" sandbox="allow-same-origin allow-scripts allow-forms allow-popups" src="javascript:void(0);" srcdoc="<!DOCTYPE html><html lang=&quot;ko&quot;><head><link rel=&quot;stylesheet&quot; href=&quot;https://shopby-skin.cdn-nhncommerce.com/assets/styles/shopby-skin-guide-pc.css&quot;>
         <meta charset=&quot;UTF-8&quot;>
         <meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
         <title>docs guide</title>
@@ -1349,7 +1349,7 @@ summary .link {
   })();
 })();
 </script></body></html>"></iframe></div>
-                        <div class="mobile-content"><iframe width="100%" src="javascript:void(0);" srcdoc="<!DOCTYPE html><html lang=&quot;ko&quot;><head><link rel=&quot;stylesheet&quot; href=&quot;https://shopby-skin.cdn-nhncommerce.com/assets/styles/shopby-skin-guide-mobile.css&quot;>
+                        <div class="mobile-content"><iframe width="100%" sandbox="allow-same-origin allow-scripts allow-forms allow-popups" src="javascript:void(0);" srcdoc="<!DOCTYPE html><html lang=&quot;ko&quot;><head><link rel=&quot;stylesheet&quot; href=&quot;https://shopby-skin.cdn-nhncommerce.com/assets/styles/shopby-skin-guide-mobile.css&quot;>
         <meta charset=&quot;UTF-8&quot;>
         <meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
         <title>docs guide</title>
@@ -2284,10 +2284,10 @@ summary .link {
             if (!category || !module) {
                 return;
             }
-            const currentDetailsEl = categoryEl?.querySelector(`[data-category="${category}"]`).closest('details');
+            const currentDetailsEl = categoryEl?.querySelector(`[data-category="${CSS.escape(category)}"]`).closest('details');
             currentDetailsEl?.setAttribute('open', true);
 
-            const moduleLinkEl = currentDetailsEl?.querySelector(`[data-module="${module}"]`);
+            const moduleLinkEl = currentDetailsEl?.querySelector(`[data-module="${CSS.escape(module)}"]`);
 
             moduleLinkEl?.closest?.('.category-item')?.classList?.add?.('active');
         })();
@@ -2297,7 +2297,7 @@ summary .link {
             const moduleInfoBoxEl = document.querySelector('.module-info-box');
             moduleInfoBoxEl?.addEventListener('click', ({ target, currentTarget }) => {
                 const moduleName = target.dataset.moduleName ?? target?.querySelector?.('[data-module-name]')?.dataset?.moduleName;
-                const currentDetailsEl = currentTarget?.querySelector?.(`[data-module-name="${moduleName}"]`)?.closest?.('details');
+                const currentDetailsEl = currentTarget?.querySelector?.(`[data-module-name="${CSS.escape(moduleName)}"]`)?.closest?.('details');
                 const isSummary = [...target?.classList].some((className) => className.includes('module'));
                 const shouldOpen = !currentDetailsEl?.hasAttribute('open');
 
@@ -2751,10 +2751,10 @@ summary .link {
 
   // 왼쪽 메뉴 현재 탭 유지
   (() => {
-    const currentDetailsEl = categoryEl?.querySelector(`[data-category="${category}"]`).closest('details');
+    const currentDetailsEl = categoryEl?.querySelector(`[data-category="${CSS.escape(category)}"]`).closest('details');
     currentDetailsEl?.setAttribute('open', true);
 
-    const moduleLinkEl = currentDetailsEl?.querySelector(`[data-module="${module}"]`);
+    const moduleLinkEl = currentDetailsEl?.querySelector(`[data-module="${CSS.escape(module)}"]`);
 
     moduleLinkEl?.closest('.category-item')?.classList.add('active');
   })();
@@ -2764,7 +2764,7 @@ summary .link {
     const moduleInfoBoxEl = document.querySelector('.module-info-box');
     moduleInfoBoxEl?.addEventListener('click', ({ target, currentTarget }) => {
       const moduleName = target.dataset.moduleName ?? target.querySelector('[data-module-name]')?.dataset?.moduleName;
-      const currentDetailsEl = currentTarget.querySelector(`[data-module-name="${moduleName}"]`)?.closest?.('details');
+      const currentDetailsEl = currentTarget.querySelector(`[data-module-name="${CSS.escape(moduleName)}"]`)?.closest?.('details');
       const isSummary = [...target.classList].some((className) => className.includes('module'));
       const shouldOpen = !currentDetailsEl?.hasAttribute('open');
 
